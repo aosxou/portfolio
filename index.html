@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>이가윤 — Developer</title>
+    <title>이가윤 — Product Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Pretendard:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -28,6 +28,7 @@
           background:var(--bg);
           color:var(--text);
           -webkit-font-smoothing:antialiased;
+          word-break:keep-all;overflow-wrap:break-word;
         }
         a{color:inherit;text-decoration:none;}
         img{max-width:100%;display:block;}
@@ -39,8 +40,120 @@
           background:var(--pri-light);padding:6px 14px;border-radius:999px;
         }
         .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary);}
-        .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+        /* ===== Motion system ===== */
+        :root{--ease:cubic-bezier(.16,1,.3,1);}
+        .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease),clip-path 1.1s var(--ease);transition-delay:var(--d,0s);}
+        .reveal.from-left{transform:translateX(-60px);}
+        .reveal.from-right{transform:translateX(60px);}
+        .reveal.zoom{transform:scale(.92);}
+        .reveal.clip{transform:none;opacity:1;clip-path:inset(0 0 100% 0);}
         .reveal.on{opacity:1;transform:none;}
+        .reveal.clip.on{clip-path:inset(0 0 0 0);}
+        [data-stagger]>*{opacity:0;transform:translateY(24px) scale(.97);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+        [data-stagger].on>*{opacity:1;transform:none;}
+
+        #progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:200;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--primary),var(--pink));}
+        .nav-links a{position:relative;}
+        .nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--primary);transform:scaleX(0);transition:transform .4s var(--ease);}
+        .nav-links a.active{color:var(--primary);}
+        .nav-links a.active::after{transform:scaleX(1);}
+
+        /* hero letters */
+        .hero-name .ch{display:inline-block;opacity:0;transform:translateY(.6em) rotate(8deg);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+        .hero-name.on .ch{opacity:1;transform:none;}
+        .scroll-cue{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--muted);z-index:1;}
+        .scroll-cue i{width:1.5px;height:48px;background:var(--border);position:relative;overflow:hidden;}
+        .scroll-cue i::after{content:'';position:absolute;left:0;top:-50%;width:100%;height:50%;background:var(--primary);animation:cue 1.8s var(--ease) infinite;}
+        @keyframes cue{to{top:100%;}}
+        @keyframes floaty{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-25px) scale(1.08);}}
+
+        /* project motion */
+        .project-item.reveal{opacity:1;transform:none;}
+        .project-item>div{transition:opacity 1s var(--ease),transform 1s var(--ease);}
+        .project-item>div:first-of-type{opacity:0;transform:translateX(-70px);}
+        .project-item>div:last-of-type{opacity:0;transform:translateX(70px);transition-delay:.15s;}
+        .project-item.on>div{opacity:1;transform:none;}
+        .project-item .nar-item,.project-item .proj-tags,.project-item .proj-meta,.project-item .proj-link{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease),background .2s,color .2s;}
+        .project-item.on .nar-item,.project-item.on .proj-tags,.project-item.on .proj-meta,.project-item.on .proj-link{opacity:1;transform:none;}
+        .project-item.on .nar-item:nth-child(1){transition-delay:.35s;}
+        .project-item.on .nar-item:nth-child(2){transition-delay:.5s;}
+        .project-item.on .nar-item:nth-child(3){transition-delay:.65s;}
+        .project-item.on .proj-tags{transition-delay:.8s;}
+        .project-item.on .proj-meta{transition-delay:.9s;}
+        .project-item.on .proj-link{transition-delay:1s;}
+        .project-item.on .proj-link:hover{transition-delay:0s;}
+        .project-visual{transition:transform .5s var(--ease),box-shadow .5s;transform-style:preserve-3d;}
+        .project-visual:hover{box-shadow:0 24px 60px rgba(139,114,255,.22);}
+        .proj-num{display:inline-block;}
+        .diagram>:not(defs){opacity:0;transition:opacity .5s ease,stroke-dashoffset .6s ease;}
+        .diagram line{stroke-dasharray:100;stroke-dashoffset:100;}
+        .on .diagram>:not(defs){opacity:1;stroke-dashoffset:0;}
+
+        /* chapter headings: line mask reveal */
+        .ln{display:block;overflow:hidden;padding-bottom:.08em;}
+        .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease);}
+        .on .ln>span{transform:none;}
+        .chap{font-family:monospace;opacity:.55;margin-right:2px;}
+
+
+        /* project layout */
+        .project-item{position:relative;}
+        .project-item>div{position:relative;z-index:1;}
+
+        /* skills marquee */
+        .marquee{overflow:hidden;padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+        .track{display:flex;align-items:center;gap:28px;width:max-content;animation:marq 60s linear infinite;}
+        .track span{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+        .track span.dot{color:var(--primary);opacity:.5;font-size:10px;letter-spacing:0;}
+        @keyframes marq{to{transform:translateX(-50%);}}
+
+        /* contact: dark finale */
+        #contact{transition:background .9s ease,color .9s ease,border-color .9s;}
+        #contact.dark{background:#18181B;color:#fff;border-color:#18181B;}
+        #contact.dark .contact-sub{color:rgba(255,255,255,.55);}
+        #contact.dark .contact-link{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff;}
+        #contact.dark .contact-link:hover{border-color:var(--primary);color:#C9BCFF;}
+        #contact.dark .eyebrow{background:rgba(139,114,255,.2);color:#C9BCFF;}
+
+        /* interviewer-friendly structure */
+        .hero .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+        .stat-card .label{line-height:1.4;max-width:150px;}
+        .stat-card.now{background:var(--primary);border-color:var(--primary);}
+        .stat-card.now .num{color:#fff;font-size:24px;letter-spacing:.04em;}
+        .stat-card.now .label{color:rgba(255,255,255,.8);}
+        .strengths{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+        .strength{display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:baseline;padding:14px 18px;border-radius:12px;background:var(--pri-light);}
+        .strength b{font-size:14.5px;font-weight:800;color:var(--text);}
+        .strength span{font-size:13.5px;color:var(--sub);line-height:1.55;}
+        .strength em{display:block;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--primary);}
+        .ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-20px 0 90px;}
+        .ov-card{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:16px;background:var(--surface);border:1px solid var(--border);transition:border-color .25s,box-shadow .25s,translate .25s;}
+        .ov-card:hover{border-color:var(--primary);box-shadow:var(--shadow);translate:0 -3px;}
+        .ov-num{font-family:monospace;font-size:12px;font-weight:700;color:var(--primary);}
+        .ov-title{font-size:17px;font-weight:800;letter-spacing:-.02em;}
+        .ov-role{font-size:12.5px;color:var(--muted);}
+        .ov-res{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:700;color:var(--sub);}
+        .ov-res.win{color:var(--primary);}
+        .proj-one{font-size:16px;font-weight:600;line-height:1.6;color:var(--text);margin:-4px 0 18px;}
+        .proj-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;}
+        .proj-facts>div{background:var(--surface);padding:11px 14px;}
+        .proj-facts dt{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:3px;}
+        .proj-facts dd{font-size:13.5px;font-weight:700;color:var(--text);}
+        .proj-facts dd.win{color:var(--primary);}
+        .project-item .proj-facts{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+        .project-item.on .proj-facts{opacity:1;transform:none;transition-delay:.25s;}
+
+        /* awards timeline */
+        .award-group{position:relative;padding-left:30px;}
+        .award-group::before,.award-group::after{content:'';position:absolute;left:7px;top:6px;width:2px;border-radius:2px;}
+        .award-group::before{bottom:6px;background:var(--border);}
+        .award-group::after{height:calc(var(--p,0) * (100% - 12px));background:linear-gradient(var(--primary),var(--pink));}
+        .award-item::before{content:'';position:absolute;box-sizing:border-box;left:-30px;top:25px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--border);transition:border-color .4s,background .4s,transform .4s var(--ease);z-index:1;}
+        .award-item.lit::before{border-color:var(--primary);background:var(--primary);transform:scale(1.15);box-shadow:0 0 0 5px rgba(139,114,255,.15);}
+        .award-group:has(.cert-row){padding-left:0;}
+        .award-group:has(.cert-row)::before,.award-group:has(.cert-row)::after{display:none;}
+        .award-group .award-item{position:relative;}
+        .award-date.scholar{background:rgba(255,128,181,.14);color:var(--pink);}
 
         nav{
           position:fixed;top:0;left:0;right:0;z-index:100;
@@ -78,11 +191,15 @@
           width:500px;height:500px;
           background:radial-gradient(circle,rgba(139,114,255,.22) 0%,transparent 70%);
           top:-80px;right:-60px;
+          translate:0 calc(var(--py,0) * 0.4px);
+          animation:floaty 12s ease-in-out infinite;
         }
         .hero::after{
           width:380px;height:380px;
           background:radial-gradient(circle,rgba(255,128,181,.18) 0%,transparent 70%);
           bottom:-60px;left:-40px;
+          translate:0 calc(var(--py,0) * -0.25px);
+          animation:floaty 15s ease-in-out infinite reverse;
         }
         .hero-inner{
           max-width:1080px;margin:0 auto;padding:0 32px;
@@ -98,16 +215,17 @@
           color:var(--text);
           margin-bottom:12px;
         }
-        .hero-name span{font-style:italic;color:var(--primary);}
+        .hero-name>span:not(.ch){font-style:italic;color:var(--primary);}
         .hero-role{
           font-size:clamp(18px,2.4vw,24px);
           font-weight:600;color:var(--sub);
           margin-bottom:16px;
         }
         .hero-tagline{
-          font-size:16px;color:var(--muted);line-height:1.7;
-          margin-bottom:40px;max-width:440px;
+          font-size:17px;color:var(--sub);line-height:1.75;
+          margin-bottom:40px;max-width:760px;
         }
+        .hero-tagline p+p{margin-top:8px;}
         .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
         .btn-primary{
           padding:14px 28px;
@@ -155,12 +273,15 @@
         .about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%;}
         .about-name{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px;}
         .about-role{font-size:15px;color:var(--primary);font-weight:600;margin-bottom:24px;}
-        .about-desc{font-size:15px;line-height:1.8;color:var(--sub);margin-bottom:28px;max-width:520px;}
+        .about-desc{font-size:15px;line-height:1.8;color:var(--sub);margin-bottom:28px;}
+        .about-desc p+p{margin-top:10px;}
         .info-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
         .info-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:18px 20px;}
         .info-card .ic-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);margin-bottom:10px;}
         .info-card ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
         .info-card li{font-size:13.5px;color:var(--sub);line-height:1.5;}
+        .info-card.cert{grid-column:1/-1;order:9;}
+        .info-card.cert ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;}
         .info-card li .date{font-weight:700;color:var(--text);margin-right:6px;}
 
         #project{background:var(--bg);}
@@ -177,6 +298,8 @@
           display:flex;align-items:center;gap:6px;
           z-index:2;
         }
+        .wip-badge.done{background:rgba(139,114,255,.14);color:var(--primary);border-color:rgba(139,114,255,.3);}
+        .wip-badge.done::before{background:var(--primary);animation:none;}
         .wip-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pink);animation:blink 1.4s infinite;}
         @keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
         .proj-num{font-size:13px;font-weight:700;color:var(--primary);letter-spacing:.06em;margin-bottom:10px;font-family:monospace;}
@@ -252,21 +375,31 @@
           .about-grid{grid-template-columns:1fr;}
           .about-photo{width:100%;height:260px;}
           .info-cards{grid-template-columns:1fr;}
+          .ov-grid{grid-template-columns:1fr 1fr;margin-bottom:60px;}
+          .strength{grid-template-columns:1fr;gap:4px;}
+          .hero-stats{width:100%;}
+          .info-card.cert ul{grid-template-columns:1fr;}
           .project-item{grid-template-columns:1fr;}
           .awards-grid,.skills-grid{grid-template-columns:1fr;}
           section{padding:64px 0;}
+          .project-item>div:first-of-type,.project-item>div:last-of-type{transform:translateY(40px);}
+        }
+        @media(prefers-reduced-motion:reduce){
+          *,*::before,*::after{animation:none!important;transition:none!important;}
+          .reveal,[data-stagger]>*,.hero-name .ch,.project-item>div,.project-item .nar-item,.project-item .proj-tags,.project-item .proj-meta,.project-item .proj-link,.project-item .proj-facts,.diagram>*,.ln>span{opacity:1!important;transform:none!important;clip-path:none!important;stroke-dashoffset:0!important;}
         }
     </style>
 </head>
 <body>
 
+<div id="progress"></div>
 <nav>
     <div class="nav-inner">
         <div class="nav-logo">gayun<span>.</span></div>
         <div class="nav-links">
             <a href="#about">소개</a>
             <a href="#project">프로젝트</a>
-            <a href="#awards">수상</a>
+            <a href="#awards">경력·수상</a>
             <a href="#skills">기술</a>
             <a href="#contact">연락</a>
         </div>
@@ -277,17 +410,23 @@
 <section class="hero">
     <div class="hero-inner">
         <div>
-            <div class="hero-eyebrow eyebrow reveal">Developer</div>
-            <h1 class="hero-name reveal">Port<span>folio</span></h1>
-            <p class="hero-role reveal">Gayun Lee</p>
-            <p class="hero-tagline reveal">정해진 답이 없는 문제 앞에서 구조를 설계하고 직접 만들어내는 개발자입니다. <br> 화면을 만드는 프론트엔드부터 그 화면을 지탱하는 서버 인프라까지, 필요한 곳에서 필요한 것을 만듭니다.</p>
-            <div class="hero-actions reveal">
+            <div class="hero-eyebrow eyebrow reveal" style="--d:.1s">Product Engineer</div>
+            <h1 class="hero-name reveal" style="transform:none">Port<span>folio</span></h1>
+            <p class="hero-role reveal" style="--d:.9s">Gayun Lee</p>
+            <div class="hero-tagline reveal" style="--d:1.05s">
+                <p>정해진 답이 없는 문제 앞에서 구조를 설계하고 직접 만들어내는 개발자입니다.</p>
+                <p>화면을 만드는 프론트엔드부터 그 화면을 지탱하는 서버 인프라까지, 필요한 곳에서 필요한 것을 만듭니다.</p>
+            </div>
+            <div class="hero-actions reveal" style="--d:1.2s">
                 <a class="btn-primary" href="#project">프로젝트 보기</a>
                 <a class="btn-ghost" href="#contact">연락하기</a>
             </div>
         </div>
     </div>
+    <div class="scroll-cue">SCROLL<i></i></div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="track">Product Engineer · Frontend · Backend · Cloud Architecture · UI Design · Data · </div></div>
 
 <section id="about">
     <div class="wrap">
@@ -296,16 +435,22 @@
             <h2>안녕하세요,<br>이가윤입니다.</h2>
         </div>
         <div class="about-grid">
-            <div class="about-photo reveal">
+            <div class="about-photo reveal zoom">
                 <img src="증명사진.png" alt="이가윤 프로필 사진">
             </div>
-            <div class="reveal">
+            <div class="reveal" style="--d:.2s">
                 <div class="about-name">이가윤</div>
-                <div class="about-role">Frontend · Backend Developer</div>
-                <p class="about-desc">
-                    신구대학교 컴퓨터소프트웨어학과에 재학 중이며, UI 설계부터 서버 인프라까지 직접 만들어본 경험이 있습니다. React로 화면을 구현하는 일부터 IAM 권한이 제한된 AWS 환경에서 데이터 흐름을 설계하는 일까지, 정해진 답이 없는 제약 조건 속에서 구조를 찾아내는 과정에 강점이 있습니다.
-                </p>
-                <div class="info-cards">
+                <div class="about-role">Product Engineer</div>
+                <div class="about-desc">
+                    <p>신구대학교 컴퓨터소프트웨어학과에 재학 중이며, UI 설계부터 서버 인프라까지 직접 만들어 본 경험이 있습니다.</p>
+                    <p>React로 화면을 구현하는 일부터 IAM 권한이 제한된 AWS 환경에서 데이터 흐름을 설계하는 일까지, 정해진 답이 없는 제약 조건 속에서 구조를 찾아내는 과정에 강점이 있습니다.</p>
+                </div>
+                <div class="strengths" data-stagger>
+                    <div class="strength"><b>제약 속에서 구조를 찾습니다</b><span>Access Key 발급·Scan이 막힌 AWS 환경에서 presigned URL·단일 집계 구조로 해결 <em>→ Pik-Cha!</em></span></div>
+                    <div class="strength"><b>화면부터 서버까지 직접 만듭니다</b><span>Figma 시안 → React 구현 → Lambda·DynamoDB 인프라까지 <em>→ 4개 프로젝트</em></span></div>
+                    <div class="strength"><b>결과로 증명합니다</b><span>참여한 프로젝트로 창업경진대회·춘계·추계 학술대회 <em>→ 3회 수상</em></span></div>
+                </div>
+                <div class="info-cards" data-stagger>
                     <div class="info-card">
                         <div class="ic-label">학력</div>
                         <ul>
@@ -313,19 +458,29 @@
                         </ul>
                     </div>
                     <div class="info-card">
-                        <div class="ic-label">수상경력</div>
+                        <div class="ic-label">경력</div>
                         <ul>
-                            <li><span class="date">2025.10</span>창업아이디어경진대회 우수상</li>
-                            <li><span class="date">2026.06</span>춘계학술대회 최우수 발표 논문상</li>
+                            <li><span class="date">2026.10.01~</span>넥스트클라우드 재직 중</li>
                         </ul>
                     </div>
                     <div class="info-card">
+                        <div class="ic-label">수상경력</div>
+                        <ul>
+                            <li>창업아이디어경진대회 우수상</li>
+                            <li>추계학술대회 3등</li>
+                            <li>춘계학술대회 최우수 발표 논문상</li>
+                            <li>IBK 기업은행 장학생 추천</li>
+                        </ul>
+                    </div>
+                    <div class="info-card cert">
                         <div class="ic-label">자격증</div>
                         <ul>
                             <li>정보처리산업기사 (필기)</li>
                             <li>AWS Certified AI Practitioner</li>
                             <li>Google Analytics (GA4) 인증</li>
                             <li>SQLD</li>
+                            <li>ADsP</li>
+                            <li>컴퓨터활용능력 2급</li>
                             <li>운전면허 2종 보통</li>
                         </ul>
                     </div>
@@ -349,11 +504,37 @@
             <span class="eyebrow">Projects</span>
             <h2>직접 기획하고<br>구현한 프로젝트들</h2>
         </div>
+        <div class="ov-grid" data-stagger>
+            <a class="ov-card" href="#p1">
+                <span class="ov-num">01</span>
+                <span class="ov-title">Pik-Cha!</span>
+                <span class="ov-role">백엔드 · AWS 인프라</span>
+                <span class="ov-res">학교 엑스포 시연 예정</span>
+            </a>
+            <a class="ov-card" href="#p2">
+                <span class="ov-num">02</span>
+                <span class="ov-title">유어커넥트</span>
+                <span class="ov-role">프론트엔드 · UI 디자인</span>
+                <span class="ov-res win">🏆 창업아이디어경진대회 우수상</span>
+            </a>
+            <a class="ov-card" href="#p3">
+                <span class="ov-num">03</span>
+                <span class="ov-title">리틀보스</span>
+                <span class="ov-role">프론트엔드 · UI 디자인</span>
+                <span class="ov-res win">🏆 춘계학술대회 최우수 논문상</span>
+            </a>
+            <a class="ov-card" href="#p4">
+                <span class="ov-num">04</span>
+                <span class="ov-title">AI 친구 전화 서비스</span>
+                <span class="ov-role">프론트엔드 · UI 디자인</span>
+                <span class="ov-res win">🏆 추계학술대회 3등</span>
+            </a>
+        </div>
 
         <!-- Pik-Cha! -->
-        <div class="project-item reveal">
+        <div class="project-item reveal" id="p1">
             <div class="project-visual" style="display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:24px;gap:20px;">
-                <svg viewBox="0 0 480 430" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pik-Cha 백엔드 아키텍처 다이어그램">
+                <svg class="diagram" viewBox="0 0 480 430" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pik-Cha 백엔드 아키텍처 다이어그램">
                     <defs>
                         <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                             <path d="M0,0 L10,5 L0,10 z" fill="#8B72FF"/>
@@ -412,6 +593,13 @@
                 <div class="proj-num">PROJECT 01</div>
                 <h3 class="proj-title">Pik-Cha!</h3>
                 <p class="proj-en">DSLR 무인 포토부스 — 백엔드</p>
+                <p class="proj-one">단일 카메라에 몰리는 동시 촬영 요청을 큐로 직렬화하고, IAM 제약 속에서 AWS 업로드·통계 구조 설계</p>
+                <dl class="proj-facts">
+                    <div><dt>역할</dt><dd>백엔드 · AWS 인프라</dd></div>
+                    <div><dt>팀</dt><dd>6인 (백엔드 3인)</dd></div>
+                    <div><dt>기간</dt><dd>2026.06 — 진행 중</dd></div>
+                    <div><dt>성과</dt><dd class="">학교 엑스포 시연 예정</dd></div>
+                </dl>
                 <div class="proj-nar">
                     <div class="nar-item">
                         <div class="nar-label">Need</div>
@@ -441,21 +629,23 @@
                     <span class="tag">AWS Lambda</span>
                     <span class="tag">DynamoDB</span>
                     <span class="tag">S3</span>
-                    <span class="tag neutral">6인 팀(백엔드 3인)</span>
-                </div>
-                <div class="proj-meta">
-                    <span>📅 2026.06 — 진행중</span>
-                    <span>🎓 학교 엑스포 시연 예정</span>
                 </div>
             </div>
         </div>
 
         <!-- 유어커넥트 -->
-        <div class="project-item reveal">
+        <div class="project-item reveal" id="p2">
             <div>
                 <div class="proj-num">PROJECT 02</div>
                 <h3 class="proj-title">유어커넥트</h3>
                 <p class="proj-en">YourConnect</p>
+                <p class="proj-one">취업 준비생과 멘토를 잇는 AI 커리어 코칭 플랫폼의 프론트엔드·UI 설계</p>
+                <dl class="proj-facts">
+                    <div><dt>역할</dt><dd>프론트엔드 · UI 디자인</dd></div>
+                    <div><dt>팀</dt><dd>4인</dd></div>
+                    <div><dt>기간</dt><dd>2025.09 — 2025.12</dd></div>
+                    <div><dt>성과</dt><dd class="win">🏆 창업아이디어경진대회 우수상</dd></div>
+                </dl>
                 <div class="proj-nar">
                     <div class="nar-item">
                         <div class="nar-label">Need</div>
@@ -484,12 +674,6 @@
                     <span class="tag">React</span>
                     <span class="tag">JavaScript</span>
                     <span class="tag">Figma</span>
-                    <span class="tag neutral">4인 팀</span>
-                    <span class="tag neutral">프론트엔드 + 디자인</span>
-                </div>
-                <div class="proj-meta">
-                    <span>📅 2025.09 — 2025.12</span>
-                    <span>🏆 창업아이디어경진대회 우수상</span>
                 </div>
                 <a class="proj-link" href="https://github.com/aosxou/2026_CapstoneProject" target="_blank" rel="noopener">GitHub 보기 →</a>
             </div>
@@ -499,7 +683,7 @@
         </div>
 
         <!-- 리틀보스 -->
-        <div class="project-item reveal">
+        <div class="project-item reveal" id="p3">
             <div class="project-visual">
                 <img src="프로젝트2.png" alt="리틀보스 대시보드 화면">
             </div>
@@ -507,6 +691,13 @@
                 <div class="proj-num">PROJECT 03</div>
                 <h3 class="proj-title">리틀보스</h3>
                 <p class="proj-en">Little Boss</p>
+                <p class="proj-one">LLM으로 행정문서를 분석해 마감일·일정을 캘린더로 자동 연동하는 서비스의 화면 구현</p>
+                <dl class="proj-facts">
+                    <div><dt>역할</dt><dd>프론트엔드 · UI 디자인</dd></div>
+                    <div><dt>팀</dt><dd>4인</dd></div>
+                    <div><dt>기간</dt><dd>2026.03 — 2026.06</dd></div>
+                    <div><dt>성과</dt><dd class="win">🏆 춘계학술대회 최우수 논문상</dd></div>
+                </dl>
                 <div class="proj-nar">
                     <div class="nar-item">
                         <div class="nar-label">Need</div>
@@ -535,23 +726,24 @@
                     <span class="tag">React</span>
                     <span class="tag">JavaScript</span>
                     <span class="tag">Figma</span>
-                    <span class="tag neutral">4인 팀</span>
-                    <span class="tag neutral">프론트엔드 + 디자인</span>
-                </div>
-                <div class="proj-meta">
-                    <span>📅 2026.03 — 2026.06</span>
-                    <span>🏆 춘계학술대회 최우수 발표 논문상</span>
                 </div>
                 <a class="proj-link" href="https://github.com/poro832/little-boss" target="_blank" rel="noopener">GitHub 보기 →</a>
             </div>
         </div>
 
         <!-- AI 친구 전화 서비스 -->
-        <div class="project-item reveal">
+        <div class="project-item reveal" id="p4">
             <div>
                 <div class="proj-num">PROJECT 04</div>
                 <h3 class="proj-title">AI 친구<br>전화 서비스</h3>
                 <p class="proj-en">Elderly AI Friend Call Service</p>
+                <p class="proj-one">독거노인에게 AI가 전화로 말벗이 되어주고 위급 상황을 감지하는 서비스의 UI 설계·개발</p>
+                <dl class="proj-facts">
+                    <div><dt>역할</dt><dd>프론트엔드 · UI 디자인</dd></div>
+                    <div><dt>팀</dt><dd>4인 · 지도교수 참여</dd></div>
+                    <div><dt>기간</dt><dd>2026.03 — 2026.11</dd></div>
+                    <div><dt>성과</dt><dd class="win">🏆 추계학술대회 3등</dd></div>
+                </dl>
                 <div class="proj-nar">
                     <div class="nar-item">
                         <div class="nar-label">Need</div>
@@ -563,7 +755,7 @@
                     <div class="nar-item">
                         <div class="nar-label">Action</div>
                         <ul class="nar-list">
-                            <li>전공 동아리 코딩봇 내 지도교수 참여 2인 팀으로 개발 중</li>
+                            <li>전공 동아리 코딩봇 내 지도교수 참여 4인 팀으로 개발</li>
                             <li>프론트엔드 UI 디자인 및 개발 담당</li>
                             <li>AI 전화 응답 · Spring Boot + WebSocket + Gemini API 연동</li>
                         </ul>
@@ -571,7 +763,7 @@
                     <div class="nar-item">
                         <div class="nar-label">Result</div>
                         <ul class="nar-list">
-                            <li>개발 진행 중 (2026.03~)</li>
+                            <li>2026 추계학술대회 3등 수상 (한국인공지능융합기술학회)</li>
                         </ul>
                     </div>
                 </div>
@@ -579,15 +771,10 @@
                     <span class="tag">Vanilla JS</span>
                     <span class="tag">Cordova</span>
                     <span class="tag">Figma</span>
-                    <span class="tag neutral">2인 팀 · 지도교수 참여</span>
-                </div>
-                <div class="proj-meta">
-                    <span>📅 2026.03 — 진행 중</span>
-                    <span>🎓 동아리 코딩봇</span>
                 </div>
             </div>
             <div class="project-visual">
-                <div class="wip-badge">개발 진행 중</div>
+                <div class="wip-badge done">개발 완료</div>
                 <img src="프로젝트3.png" alt="AI 친구 전화 서비스 화면">
             </div>
         </div>
@@ -601,9 +788,19 @@
             <h2>수상 및 자격증</h2>
         </div>
         <div class="awards-grid">
-            <div class="reveal">
-                <div class="award-group">
-                    <h3>수상 경력</h3>
+            <div class="reveal from-left">
+                <div class="award-group" data-stagger>
+                    <h3>경력</h3>
+                    <div class="award-item">
+                        <span class="award-date">2026.10~</span>
+                        <div class="award-content">
+                            <div class="award-title">넥스트클라우드</div>
+                            <div class="award-org">재직 중 (2026.10.01 ~ 현재)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="award-group" data-stagger style="margin-top:32px;">
+                    <h3>수상 · 장학</h3>
                     <div class="award-item">
                         <span class="award-date">2026.06</span>
                         <div class="award-content">
@@ -619,10 +816,25 @@
                             <div class="award-org">신구대학교</div>
                         </div>
                     </div>
+                    <div class="award-item">
+                        <span class="award-date">2026.11</span>
+                        <div class="award-content">
+                            <div class="award-title">추계학술대회 3등</div>
+                            <div class="award-org">(사)한국인공지능융합기술학회</div>
+                            <div class="award-org" style="margin-top:4px;font-size:12px;">프로젝트: AI 친구 전화 서비스</div>
+                        </div>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-date scholar">2026.12.02</span>
+                        <div class="award-content">
+                            <div class="award-title">IBK 기업은행 장학생 추천</div>
+                            <div class="award-org">IBK 기업은행</div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="reveal">
-                <div class="award-group">
+            <div class="reveal from-right" style="--d:.15s">
+                <div class="award-group" data-stagger>
                     <h3>자격증</h3>
                     <div class="award-item">
                         <span class="award-date">2026.06</span>
@@ -650,13 +862,28 @@
                         <div class="award-content">
                             <div class="award-title">SQLD</div>
                             <div class="award-org">한국데이터산업진흥원</div>
+                        </div>
                     </div>
+                    <div class="award-item">
+                        <span class="award-date">2026.11</span>
+                        <div class="award-content">
+                            <div class="award-title">ADsP (데이터분석 준전문가)</div>
+                            <div class="award-org">한국데이터산업진흥원</div>
+                        </div>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-date">2026.12</span>
+                        <div class="award-content">
+                            <div class="award-title">컴퓨터활용능력 2급</div>
+                            <div class="award-org">대한상공회의소</div>
+                        </div>
                     </div>
                 </div>
                 <div class="award-group" style="margin-top:32px;">
                     <h3>활동</h3>
-                    <div class="cert-row">
+                    <div class="cert-row" data-stagger>
                         <span class="cert-chip">전공 동아리 코딩봇</span>
+                        <span class="cert-chip">캡스톤 프로젝트 수업</span>
                         <span class="cert-chip">신구대 재학 중</span>
                     </div>
                 </div>
@@ -671,10 +898,10 @@
             <span class="eyebrow">Skills</span>
             <h2>기술 스택</h2>
         </div>
-        <div class="skills-grid reveal">
+        <div class="skills-grid" data-stagger>
             <div class="skill-group">
                 <div class="sg-label">Backend / Infra</div>
-                <div class="skill-tags">
+                <div class="skill-tags" data-stagger>
                     <span class="skill-tag">Python</span>
                     <span class="skill-tag">FastAPI</span>
                     <span class="skill-tag">Spring Boot</span>
@@ -683,7 +910,7 @@
             </div>
             <div class="skill-group">
                 <div class="sg-label">Frontend</div>
-                <div class="skill-tags">
+                <div class="skill-tags" data-stagger>
                     <span class="skill-tag">HTML5</span>
                     <span class="skill-tag">CSS3</span>
                     <span class="skill-tag">JavaScript</span>
@@ -693,7 +920,7 @@
             </div>
             <div class="skill-group">
                 <div class="sg-label">협업 · 도구</div>
-                <div class="skill-tags">
+                <div class="skill-tags" data-stagger>
                     <span class="skill-tag tool">Git</span>
                     <span class="skill-tag tool">GitHub</span>
                     <span class="skill-tag tool">Figma</span>
@@ -701,7 +928,7 @@
             </div>
             <div class="skill-group">
                 <div class="sg-label">관심 · 학습 중</div>
-                <div class="skill-tags">
+                <div class="skill-tags" data-stagger>
                     <span class="skill-tag tool">대용량 트래픽 제어</span>
                     <span class="skill-tag tool">클라우드 아키텍처</span>
                     <span class="skill-tag tool">데이터 파이프라인</span>
@@ -715,9 +942,9 @@
     <div class="wrap">
         <div class="contact-inner">
             <span class="eyebrow reveal">Contact</span>
-            <h2 class="contact-headline reveal">함께 만들어갈<br><em>다음 프로젝트</em>를<br>기다리고 있어요.</h2>
-            <p class="contact-sub reveal">새로운 프로젝트, 협업 제안 모두 환영합니다. 편하게 연락 주세요.</p>
-            <div class="contact-links reveal">
+            <h2 class="contact-headline reveal" style="--d:.1s">함께 만들어갈<br><em>다음 프로젝트</em>를<br>기다리고 있어요.</h2>
+            <p class="contact-sub reveal" style="--d:.3s">새로운 프로젝트, 협업 제안 모두 환영합니다. 편하게 연락 주세요.</p>
+            <div class="contact-links reveal" style="--d:.45s">
                 <a class="contact-link" href="mailto:leegayun200508@naver.com">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
                     leegayun200508@naver.com
@@ -741,10 +968,88 @@
 <button class="totop" id="totop" aria-label="맨 위로">↑</button>
 
 <script>
+    // 섹션 제목: 챕터 번호 + 줄 단위 마스크
+    document.querySelectorAll('.section-head').forEach((h, i) => {
+      const eb = h.querySelector('.eyebrow');
+      eb.insertAdjacentHTML('afterbegin', `<span class="chap">0${i + 1}</span>`);
+    });
+    document.querySelectorAll('.section-head h2, .contact-headline').forEach(h => {
+      h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((l, i) => `<span class="ln"><span style="transition-delay:${0.1 + i * 0.12}s">${l.trim()}</span></span>`).join('');
+    });
+
+    // 마키 복제
+    document.querySelectorAll('.track').forEach(t => {
+      const txt = t.textContent.split('·').map(x => x.trim()).filter(Boolean);
+      const html = txt.map((x, i) => `<span>${x}</span><span class="dot">●</span>`).join('');
+      t.innerHTML = html + html + html + html;
+    });
+
+    // 히어로 이름 글자 분리
+    (function split(node){
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...n.textContent].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; frag.appendChild(s); });
+          n.replaceWith(frag);
+        } else split(n);
+      });
+    })(document.querySelector('.hero-name'));
+    document.querySelectorAll('.hero-name .ch').forEach((c, i) => c.style.transitionDelay = (0.25 + i * 0.06) + 's');
+
+    // 순차 등장 딜레이
+    document.querySelectorAll('[data-stagger]').forEach(p => [...p.children].forEach((c, i) => c.style.transitionDelay = (i * 0.08) + 's'));
+    document.querySelectorAll('.diagram > :not(defs)').forEach((el, i) => el.style.transitionDelay = (0.4 + i * 0.06) + 's');
+
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('on'); observer.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal, [data-stagger]').forEach(el => observer.observe(el));
+
+    // 현재 섹션 내비 표시
+    const links = document.querySelectorAll('.nav-links a');
+    const secObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => secObs.observe(s));
+
+    // 스크롤 진행바 · 히어로 패럴랙스
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const progress = document.getElementById('progress');
+    const hero = document.querySelector('.hero'), heroInner = document.querySelector('.hero-inner');
+    let ticking = false;
+    function onScroll(){
+      const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+      if (!reduce && y < innerHeight) {
+        hero.style.setProperty('--py', y);
+        heroInner.style.transform = `translateY(${y * 0.25}px)`;
+        heroInner.style.opacity = Math.max(0, 1 - y / (innerHeight * 0.8));
+      }
+      document.querySelectorAll('.award-group').forEach(g => {
+        const r = g.getBoundingClientRect(), line = innerHeight * 0.7;
+        const pr = reduce ? 1 : Math.min(1, Math.max(0, (line - r.top) / r.height));
+        g.style.setProperty('--p', pr);
+        g.querySelectorAll('.award-item').forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top + 30 < line || reduce));
+      });
+      ticking = false;
+    }
+    addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+    onScroll();
+
+    // 연락처: 다크 피날레
+    const contact = document.getElementById('contact');
+    new IntersectionObserver(([e]) => contact.classList.toggle('dark', e.isIntersecting), { threshold: 0.45 }).observe(contact);
+
+    // 프로젝트 이미지 3D 틸트
+    if (!reduce && matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.project-visual').forEach(v => {
+        v.addEventListener('mousemove', e => {
+          const r = v.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          v.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+        });
+        v.addEventListener('mouseleave', () => v.style.transform = '');
+      });
+    }
 
     const totop = document.getElementById('totop');
     window.addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 500));
